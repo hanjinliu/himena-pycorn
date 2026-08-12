@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.26.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "himena-pycorn"
+dynamic = ["version"]
+description = "Use pycorn in himena"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = []
+authors = [
+  { name = "hanjinliu", email = "liuhanjin.sc@gmail.com" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+  "himena",
+  "pycorn>=0.19"
+]
+
+[project.optional-dependencies]
+testing = [
+  "himena[testing]",
+  "pytest",
+  "pytest-cov",
+  "pyqt6",
+]
+
+[project.urls]
+Documentation = "https://github.com/hanjinliu/himena-pycorn#readme"
+Issues = "https://github.com/hanjinliu/himena-pycorn/issues"
+Source = "https://github.com/hanjinliu/himena-pycorn"
+
+[tool.hatch.version]
+path = "src/himena_pycorn/__init__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/himena_pycorn tests}"
+
+[tool.hatch.envs.test]
+features = ["testing"]
+
+[tool.hatch.envs.test.scripts]
+run = "pytest -v --cov --cov-report=xml"
+
+[tool.coverage.run]
+source_pkgs = ["himena_pycorn", "tests"]
+branch = true
+parallel = true
+
+[tool.coverage.paths]
+himena_pycorn = ["src/himena_pycorn"]
+tests = ["tests", "*/himena-pycorn/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+
+[project.entry-points."himena.plugin"]
+"UNICORN Reader" = "himena_pycorn.io"
+"UNICORN Widget" = "himena_pycorn.widgets"
+"UNICORN Tools" = "himena_pycorn.tools"
