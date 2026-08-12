@@ -3,17 +3,17 @@ from himena.plugins import register_function, configure_gui
 import numpy as np
 from himena_pycorn import _objects
 
+
 @register_function(
-    menus=[],
+    menus=["tools/unicorn"],
     types=["UNICORN"],
     title="Re-zero",
     keybindings=["Ctrl+0"],
 )
 def rezero(model: WidgetDataModel) -> Parametric:
     """Subtract baseline from UV traces at a given volume (mL)."""
-    @configure_gui(
-        vol={"label": "Volume (mL)"}
-    )
+
+    @configure_gui(vol={"label": "Volume (mL)"})
     def _run(vol: float = 1.0):
         out = []
         for obj in model.value:
@@ -29,4 +29,5 @@ def rezero(model: WidgetDataModel) -> Parametric:
             type=model.type,
             update_inplace=True,
         )
+
     return _run
